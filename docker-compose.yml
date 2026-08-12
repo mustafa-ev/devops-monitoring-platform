@@ -13,6 +13,7 @@ services:
       - devops-net
     volumes:
       - ./01-sistem-envanter:/app
+    restart: on-failure
 
   port-servisi:
     build:
@@ -22,6 +23,7 @@ services:
       - devops-net
     volumes:
       - ./02-port-checker:/app
+    restart: on-failure
 
   web-dashboard:
     build:
@@ -30,8 +32,20 @@ services:
     networks:
       - devops-net
     ports:
-      # Güvenlik için sadece localhost erişimine açıldı
       - "127.0.0.1:8080:5000"
     volumes:
       - ./01-sistem-envanter:/data/envanter
       - ./02-port-checker:/data/port
+    restart: always
+    # Servis Sağlık Kontrolü
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    # Diskin Dolmasını Engelleyen Log Sınırlaması
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
