@@ -1,0 +1,26 @@
+(
+echo name: CI Pipeline
+echo.
+echo on:
+echo   push:
+echo     branches: [ "main" ]
+echo   pull_request:
+echo     branches: [ "main" ]
+echo.
+echo jobs:
+echo   build-and-test:
+echo     runs-on: ubuntu-latest
+echo.
+echo     steps:
+echo     - name: Repo Kodlarini Cek
+echo       uses: actions/checkout@v3
+echo.
+echo     - name: Docker Compose ile Bütün Servisleri Test Amacli Build Et
+echo       run: ^|
+echo         docker compose build
+echo.
+echo     - name: Servislerin Ayaga Kalktigini Dogrula
+echo       run: ^|
+echo         docker compose up -d
+echo         docker compose ps
+) > .github\workflows\ci.yml
