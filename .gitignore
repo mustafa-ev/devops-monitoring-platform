@@ -1,0 +1,16 @@
+# Python geçici dosyaları
+__pycache__/
+*.pyc
+*.pyo
+
+# Konteynerlerin ürettiği canlı veri dosyaları
+*.json
+
+# Ortam değişkenleri / Hassas veriler
+.env
+
+# IDE ve İşletim sistemi dosyaları
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

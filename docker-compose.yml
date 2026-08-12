@@ -1,0 +1,37 @@
+version: '3.8'
+
+networks:
+  devops-net:
+    driver: bridge
+
+services:
+  envanter-servisi:
+    build:
+      context: ./01-sistem-envanter
+    container_name: envanter_container
+    networks:
+      - devops-net
+    volumes:
+      - ./01-sistem-envanter:/app
+
+  port-servisi:
+    build:
+      context: ./02-port-checker
+    container_name: port_container
+    networks:
+      - devops-net
+    volumes:
+      - ./02-port-checker:/app
+
+  web-dashboard:
+    build:
+      context: ./03-web-dashboard
+    container_name: dashboard_container
+    networks:
+      - devops-net
+    ports:
+      # Güvenlik için sadece localhost erişimine açıldı
+      - "127.0.0.1:8080:5000"
+    volumes:
+      - ./01-sistem-envanter:/data/envanter
+      - ./02-port-checker:/data/port
